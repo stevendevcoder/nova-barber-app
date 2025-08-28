@@ -1,0 +1,437 @@
+/* Estilos para la página de Login */
+.login-container {
+  min-height: 100vh;
+  background-color: #3c1301;
+  color: #F5F5DC;
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo con patrón sutil */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Header con Logo y Título */
+.login-header {
+  text-align: center;
+  margin-bottom: 60px;
+  z-index: 1;
+  position: relative;
+}
+
+.logo h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #F5F5DC;
+  margin: 0;
+  letter-spacing: 4px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* Efecto especial en la letra 'O' */
+.logo h1::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #D4AF37;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.logo h1:hover::after {
+  opacity: 1;
+}
+
+.logo h2 {
+  font-size: 1.4rem;
+  color: #F5F5DC;
+  margin: 0;
+  letter-spacing: 2px;
+  font-weight: normal;
+  margin-top: 5px;
+}
+
+.login-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #F5F5DC;
+  margin: 40px 0 0 0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Contenedor del Formulario */
+.login-form-container {
+  background-color: #5a1f02;
+  border: 2px solid #8B4513;
+  border-radius: 15px;
+  padding: 50px;
+  margin-bottom: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+  position: relative;
+  min-width: 400px;
+  max-width: 500px;
+  width: 100%;
+}
+
+/* Formulario */
+.login-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.form-input {
+  width: 100%;
+  padding: 18px 20px;
+  background-color: #3c1301;
+  border: 2px solid #8B4513;
+  border-radius: 8px;
+  color: #F5F5DC;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.form-input::placeholder {
+  color: #D2B48C;
+  opacity: 0.8;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #D4AF37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  background-color: #5a1f02;
+  transform: translateY(-2px);
+}
+
+.form-input.error {
+  border-color: #FF6B6B;
+  background-color: rgba(255, 107, 107, 0.1);
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Mensajes de Error */
+.error-message {
+  color: #FF6B6B;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  display: block;
+  text-align: center;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Botón de Login */
+.login-btn {
+  background: linear-gradient(135deg, #FFD700, #D4AF37);
+  color: #000000;
+  border: none;
+  padding: 20px 40px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.login-btn:hover::before {
+  left: 100%;
+}
+
+.login-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #D4AF37, #FFD700);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+}
+
+.login-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  background: linear-gradient(135deg, #3c1301, #5a1f02);
+  color: #D2B48C;
+}
+
+/* Mensaje de Envío */
+.submit-message {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.submit-message.success {
+  background-color: rgba(76, 175, 80, 0.2);
+  color: #4CAF50;
+  border: 2px solid #4CAF50;
+}
+
+.submit-message.error {
+  background-color: rgba(255, 107, 107, 0.2);
+  color: #FF6B6B;
+  border: 2px solid #FF6B6B;
+}
+
+/* Enlaces adicionales */
+.login-links {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.register-text {
+  color: #F5F5DC;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.register-link {
+  color: #D4AF37;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.register-link:hover {
+  color: #FFD700;
+  border-bottom-color: #FFD700;
+}
+
+.forgot-password-link {
+  color: #D2B48C;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: block;
+  margin-top: 10px;
+}
+
+.forgot-password-link:hover {
+  color: #D4AF37;
+  text-decoration: underline;
+}
+
+/* Navegación inferior */
+.login-navigation {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  z-index: 1;
+  position: relative;
+}
+
+.nav-link {
+  color: #F5F5DC;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: #D4AF37;
+  border-color: #D4AF37;
+  background-color: rgba(212, 175, 55, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-form-container {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.login-header {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.login-navigation {
+  animation: fadeInUp 1s ease-out;
+}
+
+/* Efectos de hover en inputs */
+.form-group:hover .form-input:not(.error) {
+  border-color: #D4AF37;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 15px;
+  }
+
+  .logo h1 {
+    font-size: 3rem;
+  }
+
+  .logo h2 {
+    font-size: 1.2rem;
+  }
+
+  .login-title {
+    font-size: 2.5rem;
+    margin: 30px 0 0 0;
+  }
+
+  .login-form-container {
+    padding: 40px 30px;
+    min-width: 320px;
+  }
+
+  .form-input {
+    padding: 16px 18px;
+    font-size: 1rem;
+  }
+
+  .login-btn {
+    padding: 18px 35px;
+    font-size: 1.2rem;
+  }
+
+  .login-navigation {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo h1 {
+    font-size: 2.5rem;
+  }
+
+  .logo h2 {
+    font-size: 1rem;
+  }
+
+  .login-title {
+    font-size: 2rem;
+  }
+
+  .login-form-container {
+    padding: 30px 20px;
+    min-width: 280px;
+  }
+
+  .form-input {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+
+  .login-btn {
+    padding: 16px 30px;
+    font-size: 1.1rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}
+
+/* Efectos especiales para pantallas grandes */
+@media (min-width: 1200px) {
+  .login-container::before {
+    background: 
+      radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 35% 35%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 65% 65%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+  }
+}
+
+/* Efectos de transición suaves */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Efecto de brillo en el logo */
+.logo h1:hover {
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.logo h2:hover {
+  color: #D4AF37;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}

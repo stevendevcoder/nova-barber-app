@@ -1,8 +1,13 @@
 import React from "react";
-import { Navigate } from "react-router-dom";
+import { Redirect } from "react-router-dom";
 
 const ProtectedRoute = ({ isAuth, children }) => {
-  if (!isAuth) return <Navigate to="/login" />;
+  // Si no está autenticado, redirigir a login
+  if (!isAuth) {
+    return <Redirect to="/login" />;
+  }
+  
+  // Si está autenticado, mostrar el contenido
   return children;
 };
 

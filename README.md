@@ -1,70 +1,175 @@
-# Getting Started with Create React App
+# Nova Barber Club 🪒
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Una plataforma web moderna para gestión de servicios de barbería, desarrollada con React y arquitectura MVC.
 
-## Available Scripts
+## 🎯 Características Principales
 
-In the project directory, you can run:
+- **Sistema de Autenticación**: Registro, login y gestión de sesiones
+- **Gestión de Servicios**: Catálogo de servicios con precios y descripciones
+- **Sistema de Citas**: Agendamiento inteligente con verificación de disponibilidad
+- **Panel de Administración**: CRUD completo para usuarios, servicios y citas
+- **Diseño Responsivo**: Interfaz moderna con colores oscuros y acentos dorados
+- **Formulario de Contacto**: Sistema de comunicación con la barbería
+- **Integración de Mapas**: Ubicación de la barbería (en desarrollo)
 
-### `npm start`
+## 🏗️ Arquitectura del Proyecto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Patrón MVC (Model-View-Controller)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+src/
+├── models/           # Modelos de datos
+│   ├── User.js      # Usuario del sistema
+│   ├── Service.js   # Servicios de la barbería
+│   └── Appointment.js # Citas agendadas
+├── controllers/      # Lógica de negocio
+│   ├── AuthController.js      # Autenticación y usuarios
+│   ├── ServiceController.js   # Gestión de servicios
+│   └── AppointmentController.js # Gestión de citas
+├── views/            # Componentes de vista
+│   ├── Services.jsx # Página de servicios
+│   └── Contact.jsx  # Página de contacto
+├── components/       # Componentes reutilizables
+├── services/         # Servicios de API
+├── utils/            # Utilidades y validaciones
+└── styles/           # Estilos CSS
+```
 
-### `npm test`
+## 🚀 Tecnologías Utilizadas
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Frontend**: React 17, React Router v5
+- **Estilos**: CSS3, Bootstrap 5
+- **Arquitectura**: MVC Pattern
+- **Estado**: React Hooks (useState, useEffect)
+- **Validaciones**: Sistema personalizado de validación
+- **Almacenamiento**: LocalStorage para sesiones
 
-### `npm run build`
+## 📋 Requisitos del Sistema
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 14+ 
+- npm 6+
+- Navegador web moderno
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🛠️ Instalación y Configuración
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Clonar el repositorio**
+   ```bash
+   git clone [url-del-repositorio]
+   cd nova-barber-club
+   ```
 
-### `npm run eject`
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. **Ejecutar en modo desarrollo**
+   ```bash
+   npm start
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. **Construir para producción**
+   ```bash
+   npm run build
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🎨 Diseño y Estilo
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Paleta de Colores
+- **Fondo Principal**: Negro (#000000)
+- **Fondo Secundario**: Marrón Oscuro (#8B4513)
+- **Acentos**: Dorado (#D4AF37, #FFD700)
+- **Texto**: Blanco (#FFFFFF), Beige (#F5F5DC)
 
-## Learn More
+### Características de Diseño
+- Estilo elegante y sofisticado
+- Tipografía clara y legible
+- Botones grandes y llamativos
+- Efectos hover y transiciones suaves
+- Diseño completamente responsivo
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔐 Funcionalidades de Seguridad
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Autenticación JWT**: Tokens seguros para sesiones
+- **Validación de Formularios**: Sanitización de entradas
+- **Rutas Protegidas**: Acceso controlado a funcionalidades
+- **Roles de Usuario**: Cliente y Administrador
+- **Validación de Permisos**: Verificación de roles para acciones críticas
 
-### Code Splitting
+## 📱 Páginas del Sistema
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Páginas Públicas
+- **Home**: Página principal con información general
+- **Servicios**: Catálogo de servicios disponibles
+- **Contacto**: Formulario de contacto
+- **Ubicación**: Mapa y dirección de la barbería
 
-### Analyzing the Bundle Size
+### Páginas Protegidas
+- **Agendar Cita**: Sistema de reservas
+- **Mi Perfil**: Gestión de información personal
+- **Mis Citas**: Historial de citas del usuario
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Panel de Administración
+- **Dashboard**: Estadísticas generales
+- **Gestión de Usuarios**: CRUD de clientes
+- **Gestión de Servicios**: CRUD de servicios
+- **Gestión de Citas**: Aprobación y modificación de citas
 
-### Making a Progressive Web App
+## 🔄 Flujo de Usuario
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+1. **Registro/Login**: Usuario se autentica en el sistema
+2. **Explorar Servicios**: Navega por el catálogo de servicios
+3. **Agendar Cita**: Selecciona servicio, fecha y hora
+4. **Confirmación**: Recibe confirmación de la cita
+5. **Gestión**: Puede modificar o cancelar citas
 
-### Advanced Configuration
+## 📊 Estructura de Datos
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Usuario
+- ID, nombre, email, teléfono, rol
+- Fechas de creación y actualización
 
-### Deployment
+### Servicio
+- ID, nombre, descripción, precio, duración
+- Categoría, estado activo, imagen
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Cita
+- ID, usuario, servicio, fecha, hora
+- Estado, notas, precio total
 
-### `npm run build` fails to minify
+## 🚧 Funcionalidades en Desarrollo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- [ ] Integración con Google Maps
+- [ ] Sistema de notificaciones por email
+- [ ] Panel de administración completo
+- [ ] Sistema de pagos en línea
+- [ ] Galería de trabajos realizados
+- [ ] Sistema de reseñas y calificaciones
+
+## 🤝 Contribución
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia ISC. Ver el archivo `LICENSE` para más detalles.
+
+## 👨‍💻 Autor
+
+**Nova Barber Club Team**
+- Desarrollado con ❤️ para la comunidad de barberos
+
+## 📞 Soporte
+
+Para soporte técnico o consultas:
+- Email: soporte@novabarberclub.com
+- Teléfono: (555) 123-4567
+- Horarios: Lunes a Sábado 9:00 AM - 6:00 PM
+
+---
+
+**Nova Barber Club** - Transformando la experiencia de la barbería tradicional 🪒✨
